@@ -70,27 +70,6 @@ From the repository root:
 pip install -r requirements.txt
 ```
 
-### 3. Optional: Hugging Face token
-
-The code can access public datasets without authentication, but setting a token helps avoid rate limits:
-
-```powershell
-$env:HF_TOKEN="your_hf_token"
-```
-
-### 4. Optional: Weights & Biases
-
-Training uses Weights & Biases by default. If you do not want to log online:
-
-```powershell
-$env:WANDB_MODE="offline"
-```
-
-Or log in normally:
-
-```powershell
-wandb login
-```
 
 ## Datasets
 
@@ -209,58 +188,6 @@ conda run -n conda_env python run_inference_samples.py `
   --targets vimd_test vivos_test
 ```
 
-## Other Utilities
+Model checkpoints:
 
-### Show random predictions without timing
-
-```powershell
-conda run -n conda_env python -m src.show_predictions `
-  --targets vimd_test vivos_test `
-  --num-samples 5 `
-  --checkpoint squeezeformer_epoch_31.pt
-```
-
-### Quick sample sanity check
-
-```powershell
-conda run -n conda_env python -m src.test_sample squeezeformer_epoch_31.pt
-```
-
-## Outputs
-
-Common outputs created by the project:
-
-- `squeezeformer_epoch_*.pt`: model checkpoints
-- `vimd_unigram.model` / `vivos_unigram.model`: SentencePiece tokenizer files
-- `wandb/`: training and evaluation logs
-
-## Troubleshooting
-
-### PowerShell does not recognize `conda activate`
-
-Run this once:
-
-```powershell
-conda init powershell
-```
-
-If needed for the current session:
-
-```powershell
-& "C:\Users\Administrator\anaconda3\shell\condabin\conda-hook.ps1"
-conda activate conda_env
-```
-
-### Hugging Face warning about unauthenticated requests
-
-This warning does not usually break execution. It only means downloads may be slower or rate-limited. Set `HF_TOKEN` if needed.
-
-### TorchCodec / FFmpeg issues
-
-This repository's current audio loading path uses `soundfile` for dataset decoding, so you do not need to install TorchCodec or FFmpeg just to run evaluation or sample inference.
-
-## Notes
-
-- Training on ViMD uses local parquet data, not the Hugging Face split loader used for evaluation.
-- The latest checkpoint is auto-detected by filename pattern `squeezeformer_epoch_*.pt`.
-- GPU is recommended, but CPU inference is supported.
+https://drive.google.com/drive/folders/1TD0s-1LJNpd3UqX2o3PZUCkw5iIbS3zW?usp=sharing
